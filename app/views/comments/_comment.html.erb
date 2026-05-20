@@ -1,0 +1,7 @@
+<div class="bg-gray-50 rounded-md px-4 py-3">
+  <div class="flex items-baseline justify-between mb-1">
+    <span class="text-sm font-medium text-gray-900"><%= h(comment.author_name) %></span>
+    <span class="text-xs text-gray-400"><%= comment.created_at&.strftime("%B %-d, %Y") %></span>
+  </div>
+  <div class="text-sm text-gray-700 whitespace-pre-wrap"><%= h(comment.body) %></div>
+</div>

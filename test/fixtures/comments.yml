@@ -1,0 +1,9 @@
+alice_on_published:
+  post: published
+  author_name: Alice
+  body: Great post!
+
+bob_on_published:
+  post: published
+  author_name: Bob
+  body: Thanks for writing this.

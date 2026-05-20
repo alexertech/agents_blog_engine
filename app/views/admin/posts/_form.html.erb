@@ -1,0 +1,41 @@
+<%= form_with model: post,
+      url: post.persisted? ? admin_post_path(id: post.id) : admin_posts_path,
+      class: "space-y-6" do |f| %>
+  <% if post.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded-md px-4 py-3 text-sm text-red-700">
+      <ul class="list-disc pl-4 space-y-1">
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_field :title,
+          class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+          placeholder: "Post title" %>
+  </div>
+
+  <div>
+    <%= f.label :body, class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <p class="text-xs text-gray-500 mb-1">Markdown supported (headings, lists, code fences, links)</p>
+    <%= f.text_area :body,
+          rows: 20,
+          class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm font-mono shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500",
+          placeholder: "# Your post title\n\nWrite your content here in Markdown…" %>
+  </div>
+
+  <div>
+    <%= f.label :published_at, "Publish date", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <p class="text-xs text-gray-500 mb-1">Leave blank to save as draft</p>
+    <%= f.datetime_local_field :published_at,
+          class: "rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" %>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <%= f.submit class: "inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-md shadow-sm transition-colors cursor-pointer" %>
+    <%= link_to "Cancel", admin_posts_path, class: "text-sm text-gray-500 hover:text-gray-700" %>
+  </div>
+<% end %>

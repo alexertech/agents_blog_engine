@@ -1,0 +1,17 @@
+published:
+  title: A Published Post
+  slug: a-published-post
+  body: "# Hello\n\nThis is a **published** post."
+  published_at: 2026-01-01 12:00:00
+
+draft:
+  title: A Draft Post
+  slug: a-draft-post
+  body: This post has no published_at and should not appear publicly.
+  published_at:
+
+future:
+  title: A Future Post
+  slug: a-future-post
+  body: This post is scheduled for the future.
+  published_at: 2099-12-31 00:00:00
